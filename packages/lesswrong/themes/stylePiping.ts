@@ -178,7 +178,10 @@ const baseBodyStyles = (theme: ThemeType) => ({
   '& li': {
     ...theme.typography.body1,
     ...theme.typography.li,
-    ...theme.typography.postStyle
+    ...theme.typography.postStyle,
+    '&::marker': {
+      color: 'rgba(0, 0, 0, 0.87)'
+    }
   },
   '& h1': {
     ...theme.typography.display2,
@@ -330,7 +333,10 @@ export const commentBodyStyles = (theme: ThemeType, dontIncludePointerEvents?: B
     },
     '& li': {
       ...theme.typography.body2,
-      ...theme.typography.commentStyle
+      ...theme.typography.commentStyle,
+      '&::marker': {
+        color: 'rgba(0, 0, 0, 0.87)'
+      }
     },
     '& h1, & h2, & h3': {
       ...theme.typography.commentHeader,
