@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bullet Point Color Test - Dark Mode</title>
+    <style>
+        /* Force dark mode for testing */
+        :root {
+            color-scheme: dark;
+        }
+        
+        body {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #ffffff;
+            border-bottom: 2px solid #444;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #bbbbbb;
+            margin-top: 30px;
+        }
+        
+        .section {
+            background-color: #2a2a2a;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        /* BEFORE: Default browser behavior in dark mode */
+        .before-fix ul li::marker {
+            /* Browser default in dark mode - white/light color */
+            color: inherit;
+        }
+        
+        /* AFTER: Our fix */
+        .after-fix ul li::marker {
+            color: rgba(0, 0, 0, 0.87);
+        }
+        
+        ul {
+            margin: 10px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+        
+        .note {
+            background-color: #3a3a3a;
+            border-left: 4px solid #5f9b65;
+            padding: 12px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bullet Point Color Test in Dark Mode</h1>
+    
+    <div class="note">
+        This page demonstrates the bullet point color issue in dark mode and the fix.
+        The page is forced into dark mode to show the problem clearly.
+    </div>
+    
+    <div class="section before-fix">
+        <h2>❌ BEFORE FIX: Browser Default (White Bullets)</h2>
+        <p>In dark mode, bullets inherit the light text color, making them white and hard to see:</p>
+        <ul>
+            <li>This is a comment with a bullet point</li>
+            <li>The bullet markers appear white/light colored</li>
+            <li>This makes them difficult to read against dark backgrounds</li>
+            <li>Nested lists have the same issue:
+                <ul>
+                    <li>Nested item 1</li>
+                    <li>Nested item 2</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="section after-fix">
+        <h2>✅ AFTER FIX: Explicit Dark Color</h2>
+        <p>With our fix, bullets are explicitly set to a dark color (rgba(0, 0, 0, 0.87)):</p>
+        <ul>
+            <li>This is a comment with a bullet point</li>
+            <li>The bullet markers are now dark/black</li>
+            <li>This makes them much more readable</li>
+            <li>Nested lists also work correctly:
+                <ul>
+                    <li>Nested item 1</li>
+                    <li>Nested item 2</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="note">
+        <strong>The Fix:</strong> We added <code>'&::marker': { color: 'rgba(0, 0, 0, 0.87)' }</code> 
+        to the list item styles in both <code>baseBodyStyles</code> and <code>commentBodyStyles</code> 
+        in <code>packages/lesswrong/themes/stylePiping.ts</code>
+    </div>
+</body>
+</html>
