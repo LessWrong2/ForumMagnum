@@ -133,7 +133,7 @@ const EAHomeHandbook = ({ classes, documentId }) => {
       expires: END_OF_TIME
     })
     flash({
-      messageString: "We won't show this again. If you want to read the this in the future, you can access it from the sidebar menu." // TODO: s/this/something/
+      messageString: "We won't show this again. If you want to read the handbook in the future, you can access it from the sidebar menu."
     })
   }
 
