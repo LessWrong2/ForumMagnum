@@ -70,7 +70,7 @@ const styles = (theme: ThemeType): JssStyles => ({
     marginBottom: -6,
   },
   commentTitle: {
-    '& span, & a': {
+    '&&': {
       fontFamily: theme.typography.commentStyle.fontFamily,
       fontStyle: "normal",
     },
@@ -189,8 +189,13 @@ const PostsPreviewTooltip = ({ postsList, post, hash, classes, comment }: {
       <Card className={classes.root}>
         <div className={classes.header}>
           <div>
-            <div className={comment ? `${classes.title} ${classes.commentTitle}` : classes.title}>
-              <PostsTitle post={post} wrap showIcons={false} />
+            <div className={classes.title}>
+              <PostsTitle
+                post={post}
+                wrap
+                showIcons={false}
+                className={comment ? classes.commentTitle : undefined}
+              />
             </div>
             <div className={classes.tooltipInfo}>
               { postsList && <span> 
