@@ -70,9 +70,16 @@ const styles = (theme: ThemeType): JssStyles => ({
     marginBottom: -6,
   },
   commentTitle: {
-    '&&': {
-      fontFamily: theme.typography.commentStyle.fontFamily,
-      fontStyle: "normal",
+    ...theme.typography.body2,
+    fontFamily: theme.typography.commentStyle.fontFamily,
+    fontSize: "1.1rem",
+    lineHeight: "1.45rem",
+    color: "rgba(0,0,0,.87)",
+    display: "block",
+    marginRight: theme.spacing.unit,
+    textDecoration: "none",
+    '&:hover': {
+      color: "rgba(0,0,0,.87)",
     },
   },
   tooltipInfo: {
@@ -190,12 +197,9 @@ const PostsPreviewTooltip = ({ postsList, post, hash, classes, comment }: {
         <div className={classes.header}>
           <div>
             <div className={classes.title}>
-              <PostsTitle
-                post={post}
-                wrap
-                showIcons={false}
-                className={comment ? classes.commentTitle : undefined}
-              />
+              {comment
+                ? <Link to={postGetPageUrl(post)} className={classes.commentTitle}>{post.title}</Link>
+                : <PostsTitle post={post} wrap showIcons={false} />}
             </div>
             <div className={classes.tooltipInfo}>
               { postsList && <span> 

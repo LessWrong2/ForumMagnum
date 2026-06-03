@@ -100,11 +100,10 @@ const postIcon = (post: PostsBase|PostsListBase) => {
   return null;
 }
 
-const PostsTitle = ({post, postLink, classes, className, sticky, read, showQuestionTag=true, showLinkTag=true, showDraftTag=true, wrap=false, showIcons=true, isLink=true, curatedIconLeft=true}: {
+const PostsTitle = ({post, postLink, classes, sticky, read, showQuestionTag=true, showLinkTag=true, showDraftTag=true, wrap=false, showIcons=true, isLink=true, curatedIconLeft=true}: {
   post: PostsBase|PostsListBase,
   postLink?: string,
   classes: ClassesType,
-  className?: string,
   sticky?: boolean,
   read?: boolean,
   showQuestionTag?: boolean,
@@ -142,7 +141,7 @@ const PostsTitle = ({post, postLink, classes, className, sticky, read, showQuest
   </span>
 
   return (
-    <span className={classNames(classes.root, className, {
+    <span className={classNames(classes.root, {
       [classes.read]: read,
       [classes.wrap]: wrap,
       [classes.adminUnread]: !read && userHasBoldPostItems(currentUser),
